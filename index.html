@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2B8BNPyJIHaoUa4IapX/Ah+HMimATCIqEsASItEZm78=' 'sha256-27MBpGpKMzbwZk3v5YYwjz5s+O2JilU8wz+weHCsd68=' 'sha256-9fyhWYm/STEQEBtK2FhWenw8Ciyq8ZKCCw9QWV/ty+g=' 'sha256-dGx4SGP5v3usBybyIgPGMDfzcIboiQgx8Dx88Rh+XYM=' 'sha256-pTEmOzL9IWdx6FetTOUGtAtDul4702wDszn6HIoMzww=' 'sha256-Nso5g9aD+KB186hac75u0Jl5G3p+WQ2xMRxQP8Qwp8Q=' 'sha256-6PhJ6Xgk1c69zVcCt7c+SYEzfEhXQ00FF6pvQcVF9kE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://tvtkphthjcbboqlkvzdd.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2B8BNPyJIHaoUa4IapX/Ah+HMimATCIqEsASItEZm78=' 'sha256-27MBpGpKMzbwZk3v5YYwjz5s+O2JilU8wz+weHCsd68=' 'sha256-9fyhWYm/STEQEBtK2FhWenw8Ciyq8ZKCCw9QWV/ty+g=' 'sha256-dGx4SGP5v3usBybyIgPGMDfzcIboiQgx8Dx88Rh+XYM=' 'sha256-pTEmOzL9IWdx6FetTOUGtAtDul4702wDszn6HIoMzww=' 'sha256-Nso5g9aD+KB186hac75u0Jl5G3p+WQ2xMRxQP8Qwp8Q=' 'sha256-tR+TTdAxELcEi8j6/zU1FemKjUo0/VfDs2gFNL0j8iU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://tvtkphthjcbboqlkvzdd.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E-NOC Balochistan</title>
 <meta name="description" content="E-NOC Balochistan - import and export NOC software of the Government of Balochistan.">
@@ -382,6 +382,47 @@ dl.kv dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
 #toast div.err{background:var(--red)} #toast div.ok{background:var(--green)}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
+/* ---------- online portal ---------- */
+.req{color:var(--red);font-weight:700}
+.span3{grid-column:1/-1}
+.bad-in{border-color:var(--red)!important;box-shadow:0 0 0 3px var(--red-tint)!important}
+.decl{display:flex;gap:12px;align-items:flex-start;font-weight:600;cursor:pointer;line-height:1.45}
+.decl input{width:20px;height:20px;flex:none;margin-top:2px;min-height:0}
+.docin input[type=file]{padding:8px;background:var(--soft)}
+ul.docs{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+ul.docs li{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 6px 6px 12px;font-weight:600;font-size:.92rem}
+.docview{position:fixed;inset:0;background:rgba(6,20,14,.86);z-index:200;display:flex;flex-direction:column}
+.docview .bar{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#0B1B14;color:#fff}
+.docview .bar b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.docview .body{flex:1;overflow:auto;display:grid;place-items:center;padding:12px}
+.docview img{max-width:100%;height:auto;background:#fff}
+.docview iframe{width:100%;height:100%;min-height:70vh;border:0;background:#fff}
+.steps{display:flex;list-style:none;margin:4px 0 18px;padding:0;counter-reset:st}
+.steps li{flex:1;min-width:0;position:relative;text-align:center;padding-top:36px;font-size:.85rem;color:var(--muted);counter-increment:st}
+.steps li::before{content:counter(st);position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line);font-weight:700;color:var(--muted);z-index:1}
+.steps li::after{content:"";position:absolute;top:13px;left:calc(-50% + 16px);right:calc(50% + 16px);height:2px;background:var(--line)}
+.steps li:first-child::after{display:none}
+.steps li span{display:block;font-weight:600}
+.steps li small{display:block;font-size:.78rem}
+.steps li.done{color:var(--ink)}
+.steps li.done::before{content:"\2713";background:var(--green);border-color:var(--green);color:#fff}
+.steps li.done::after,.steps li.cur::after,.steps li.fail::after{background:var(--green)}
+.steps li.cur{color:var(--ink)}
+.steps li.cur::before{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.steps li.cur small{color:var(--blue);font-weight:600}
+.steps li.fail::before{content:"\2715";background:var(--red);border-color:var(--red);color:#fff}
+.steps li.fail small{color:var(--red);font-weight:600}
+.steps li.back::before{content:"\21A9";border-color:#7A3E9D;color:#7A3E9D}
+.steps li.back small{color:#7A3E9D;font-weight:600}
+@media (max-width:700px){.steps{flex-direction:column;gap:10px}.steps li{text-align:left;padding:4px 0 0 42px;min-height:30px}.steps li::before{left:0;transform:none;top:0}.steps li::after{display:none}}
+.ast-pending_industries,.ast-pending_nadra,.ast-pending_dc,.ast-pending_focal{color:var(--blue)}
+.ast-returned,.rst-returned{color:#7A3E9D}.ast-approved,.rst-approved{color:var(--green)}.ast-rejected,.rst-rejected{color:var(--red)}
+.ast-cancelled,.ast-draft,.rst-draft{color:var(--faint)}.rst-submitted{color:var(--amber)}
+.gov-band .spacer{flex:1}.gov-band .btn.link{color:#fff;min-height:0;padding:0}
+.gov-main.pub{display:block}
+.pubhead{margin-bottom:18px}.pubhead h1{color:var(--pine);margin:0 0 6px}.pubhead p{margin:0;color:var(--muted);max-width:75ch}
+.gov-links{display:flex;flex-direction:column;gap:8px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.gov-links .btn{width:100%}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
 
 /* =====================================================================
@@ -3307,9 +3348,19 @@ const NAV = {
             ['Records'], ['all','All NOCs','list'], ['reports','Reports','chart'], ['lists','Lists & limits','sliders'],
             ['audit','Activity log','clock'], ['Account'], ['password','Change password','key']],
   admin: [['Work'], ['home','Overview','home'], ['queue','In process','inbox','pending_all'], ['newImport','New import','plus'], ['newExport','New export','truck'],
-            ['scan','Scan QR','scan'], ['Records'], ['all','All NOCs','list'], ['reports','Reports','chart'],
-            ['Administration'], ['users','Users and logins','user'], ['lists','Lists & limits','sliders'], ['audit','Activity log','clock'], ['Account'], ['password','Change password','key']]
+            ['scan','Scan QR','scan'], ['Online portal'], ['apps','Online applications','inbox','portal_open'], ['regs','Registrations','user','reg_submitted'],
+            ['Records'], ['all','All NOCs','list'], ['reports','Reports','chart'],
+            ['Administration'], ['users','Users and logins','user'], ['lists','Lists & limits','sliders'], ['audit','Activity log','clock'], ['Account'], ['password','Change password','key']],
+  industries: [['Online portal'], ['apps','Applications','inbox','my_queue'], ['regs','Registrations','user','reg_submitted'],
+            ['Records'], ['all','All NOCs','list'], ['reports','Reports','chart'], ['Account'], ['password','Change password','key']],
+  nadra: [['Online portal'], ['apps','Verification','inbox','my_queue'], ['Account'], ['password','Change password','key']],
+  dc: [['Online portal'], ['apps','Applications','inbox','my_queue'], ['Account'], ['password','Change password','key']],
+  focal: [['Online portal'], ['apps','Final approval','inbox','my_queue'], ['regs','Registrations','user'], ['scan','Scan QR','scan'],
+            ['Records'], ['all','All NOCs','list'], ['reports','Reports','chart'], ['Account'], ['password','Change password','key']],
+  trader: [['My account'], ['thome','Dashboard','home'], ['apply','Apply for NOC','plus'], ['myapps','My applications','list'],
+            ['profile','My registration','user'], ['Account'], ['password','Change password','key']]
 };
+const homeView = () => (NAV[role()] || []).find(e => e.length > 1)[0];
 
 /* =====================================================================
    OFFLINE MODE
@@ -3374,6 +3425,7 @@ async function rememberLogin(user, password, me) {
 }
 async function offlineLogin(user, password) {
   const c = await kvGet('cred:' + user);
+  if (c && /^\d{13}$/.test(user)) return 'Traders need an internet connection to log in.';
   if (!c) return navigator.onLine ? 'The online server is not answering right now, and this computer has not logged in before. Try again in a few minutes, or log in on a computer that has been used before. (Administrator: check that the Supabase project is not paused.)'
     : 'No internet. Offline login works only on a computer where you have logged in online before.';
   if (await pwHash(password, c.salt) !== c.hash) return 'Wrong username or password.';
@@ -3683,6 +3735,7 @@ async function pullChanges() {
 }
 async function syncNow(opts = {}) {
   if (!S.me || OFF.syncing) return;
+  if (role() === 'trader') { setOnline(navigator.onLine, true); return; }
   if (!navigator.onLine) { setOnline(false); return; }
   OFF.syncing = true; OFF.notices = []; renderSync();
   let up = 0, first = !(await kvGet('cursor'));
@@ -3706,7 +3759,7 @@ async function syncNow(opts = {}) {
     if (first) toast('Saving all NOCs on this computer for offline use...');
     await pullChanges();
     S.lk = await rpcServer('app_lookups'); await kvSet('lookups', S.lk);
-    if (role() !== 'customs') { await kvSet('limits', await rpcServer('app_get_limits')); await kvSet('master', await rpcServer('app_master')); }
+    if (['incharge', 'supervisor', 'admin'].includes(role())) { await kvSet('limits', await rpcServer('app_get_limits')); await kvSet('master', await rpcServer('app_master')); }
     OFF.lastSync = nowISO(); await kvSet('lastSync', OFF.lastSync);
     setOnline(true, true);
     if (up) toast(`${up} offline entr${up === 1 ? 'y' : 'ies'} uploaded.`, 'ok');
@@ -3830,27 +3883,38 @@ async function start() {
     catch (e) {
       if (e.network) {   // logged in earlier on this computer, now offline
         const me = await kvGet('me:' + sess.user.id), lk = await kvGet('lookups');
-        if (me && lk) { S.me = me; S.lk = lk; OFF.online = false; await enter(true); return; }
+        if (me && lk && me.role !== 'trader') { S.me = me; S.lk = lk; OFF.online = false; await enter(true); return; }
       } else { try { await sb.auth.signOut({scope: 'local'}); } catch (x) {} }
     }
   }
+  if (location.hash === '#register') return renderRegister();
+  if (location.hash.startsWith('#track')) return renderTrack(decodeURIComponent(location.hash.split('=')[1] || ''));
   renderLogin();
 }
 // cached = true: start from the data saved on this computer (no internet)
 async function enter(cached) {
+  S.th = null;
   if (!cached) {
-    S.me = await rpcServer('app_me'); S.lk = await rpcServer('app_lookups'); OFF.online = true;
+    S.me = await rpcServer('app_me'); OFF.online = true;
+    if (S.me.role === 'trader') { await kvSet('me:' + S.me.id, S.me); return enterTrader(); }
+    S.lk = await rpcServer('app_lookups');
     await kvSet('me:' + S.me.id, S.me); await kvSet('lastUser', S.me.id); await kvSet('lookups', S.lk);
   }
   OFF.conflicts = (await kvGet('conflicts:' + S.me.id)) || []; OFF.lastSync = await kvGet('lastSync');
   await countPending();
   renderShell();
   if (S.pendingCode) { const c = S.pendingCode; S.pendingCode = null; go('scan', {code: c}); }
-  else if (S.startView && NAV[role()].some(e => e[0] === S.startView)) { go(S.startView); S.startView = null; } else go('home');
+  else if (S.startView && NAV[role()].some(e => e[0] === S.startView)) { go(S.startView); S.startView = null; } else go(homeView());
   refreshCounts(); clearInterval(S.cTimer); S.cTimer = setInterval(refreshCounts, 45000); armIdle();
   clearInterval(OFF.timer); OFF.timer = setInterval(() => { if (navigator.onLine && (!OFF.online || Date.now() - (OFF.lastTry || 0) > 55000)) { OFF.lastTry = Date.now(); syncNow(); } }, 15000);
   if (OFF.online) syncNow();
   else { OFF.reason = navigator.onLine ? 'server' : 'net'; renderSync(); toast(OFF.reason === 'server' ? SERVER_DOWN_MSG : 'No internet. Working from the data saved on this computer.'); }
+}
+// traders work online only: no offline copy of the NOCs
+async function enterTrader() {
+  S.lk = {items: [], settings: {}}; OFF.conflicts = []; OFF.pending = 0;
+  renderShell(); go('thome'); armIdle();
+  clearInterval(S.cTimer); clearInterval(OFF.timer); renderSync();
 }
 /* ---------- wrong-password throttle (this computer) ---------- */
 const LOCK_KEY = 'gp-login-lock';
@@ -3870,7 +3934,7 @@ async function logout(ask) {
   clearInterval(S.cTimer); clearInterval(OFF.timer); stopScanner();
   try { await sb.auth.signOut({scope: 'local'}); } catch (e) {}
   if (OFF.online) sb.auth.signOut().catch(() => {});
-  S.me = null; OFF.pw = null; closeModal(); renderLogin();
+  S.me = null; S.th = null; OFF.pw = null; closeModal(); renderLogin();
 }
 function armIdle() {
   let last = Date.now();
@@ -3903,19 +3967,20 @@ function renderLogin(msg) {
         </ul>
       </section>
       <section class="gov-card">
-        <div class="gov-card-h"><i>${svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')}</i><div><b>Officer login</b><span>Use the username and password issued to you.</span></div></div>
+        <div class="gov-card-h"><i>${svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')}</i><div><b>Login</b><span>Officers: your username. Traders: your CNIC number.</span></div></div>
         <form id="lf" autocomplete="on">
           ${msg ? `<div class="note bad">${esc(msg)}</div>` : ''}
           ${S.pendingCode ? `<div class="note info">Log in to verify the scanned NOC.</div>` : ''}
           ${navigator.onLine ? '' : `<div class="note warn"><b>No internet.</b> You can still log in on a computer where you have logged in before.</div>`}
-          <div class="field"><label class="f" for="lu">Username</label><input type="text" id="lu" autocomplete="username" required autocapitalize="none" spellcheck="false"></div>
+          <div class="field"><label class="f" for="lu">Username or CNIC</label><input type="text" id="lu" autocomplete="username" required autocapitalize="none" spellcheck="false"></div>
           <div class="field"><label class="f" for="lp">Password</label>
             <div class="pw"><input type="password" id="lp" autocomplete="current-password" required><button type="button" id="pwt" aria-label="Show password">Show</button></div></div>
           <button class="btn primary big wide" id="lb">Log in</button>
-          <p class="hint" style="margin:14px 0 0">Forgot the password? Ask the Administrator to reset it.</p>
+          <p class="hint" style="margin:14px 0 0">Forgot the password? Officers: ask the Administrator. Traders: contact the Industries Department.</p>
+          <div class="gov-links"><button type="button" class="btn" id="lReg">Register as importer / exporter</button><button type="button" class="btn" id="lTrk">Track an application</button></div>
           ${isStandalone() ? '' : '<button type="button" class="btn link" id="lInst" style="padding:8px 0 0">Install this software as an app</button>'}
         </form>
-        <div class="gov-warn">${svg('<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>')}<span>For authorised officers only. All access is recorded.</span></div>
+        <div class="gov-warn">${svg('<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>')}<span>For authorised officers and registered traders only. All access is recorded.</span></div>
       </section>
     </div></div>
     <footer class="gov-foot"><div class="gov-wrap"><span>&copy; ${new Date().getFullYear()} ${ORG.gov}</span><span>${ORG.app}</span></div></footer>
@@ -3924,9 +3989,11 @@ function renderLogin(msg) {
   $('#pwt').onclick = () => { const i = $('#lp'), show = i.type === 'password'; i.type = show ? 'text' : 'password';
     $('#pwt').textContent = show ? 'Hide' : 'Show'; $('#pwt').setAttribute('aria-label', show ? 'Hide password' : 'Show password'); i.focus(); };
   $('#lu').focus();
+  $('#lReg').onclick = () => renderRegister(); $('#lTrk').onclick = () => renderTrack();
   $('#lf').onsubmit = async e => {
     e.preventDefault();
-    const u = $('#lu').value.trim().toLowerCase(), b = $('#lb');
+    let u = $('#lu').value.trim().toLowerCase(); const b = $('#lb');
+    if (/^\d{5}-?\d{7}-?\d$/.test(u)) u = digits(u);
     const w = lockWait(); if (w) { renderLogin(`Too many wrong passwords on this computer. Try again in ${waitText(w)}.`); $('#lu').value = u; return; }
     b.disabled = true; b.innerHTML = '<span class="spin"></span> Logging in';
     const pw = $('#lp').value, email = `${u}@${CONFIG.EMAIL_DOMAIN}`;
@@ -3951,7 +4018,7 @@ function renderShell() {
         <div><b>E-NOC Balochistan</b><span>${ORG.gov}</span></div></div>
       <nav class="nav" id="nav" aria-label="Main"></nav>
       <button class="sb-install" id="instBtn" hidden>${ico('download')}<span>Install as app<small>Desktop and phone icon</small></span></button>
-      <div class="sb-user"><div class="av">${esc(ini)}</div><div><b>${esc(short)}</b><span>${esc(ROLE[S.me.role])}</span></div><button id="lo">Log out</button></div>
+      <div class="sb-user"><div class="av">${esc(ini)}</div><div><b>${esc(short)}</b><span>${esc(ROLE[S.me.role])}${S.me.role === 'dc' && S.me.district ? ' - ' + esc(S.me.district) : ''}</span></div><button id="lo">Log out</button></div>
     </aside>
     <div class="scrim" id="scrim"></div>
     <div class="col">
@@ -3974,12 +4041,19 @@ function renderShell() {
 function renderNav() {
   $('#nav').innerHTML = NAV[role()].map(e => {
     if (e.length === 1) return `<div class="grp">${e[0]}</div>`;
-    const [k, label, ic, cnt] = e, n = cnt === 'pending_all' ? (S.counts.pending_incharge || 0) + (S.counts.pending_supervisor || 0) : cnt ? S.counts[cnt] : 0;
+    const [k, label, ic, cnt] = e, n = cnt === 'pending_all' ? (S.counts.pending_incharge || 0) + (S.counts.pending_supervisor || 0)
+      : cnt === 'portal_open' ? ['pending_industries', 'pending_nadra', 'pending_dc', 'pending_focal'].reduce((a, x) => a + (S.counts[x] || 0), 0)
+      : cnt === 'my_queue' ? S.counts[QUEUE_KEY[role()]] : cnt ? S.counts[cnt] : 0;
     return `<button data-v="${k}" ${S.view === k ? 'aria-current="page"' : ''}>${ico(ic)}<span>${label}</span>${n ? `<span class="badge">${n}</span>` : ''}</button>`;
   }).join('');
   $$('#nav button').forEach(b => b.onclick = () => go(b.dataset.v));
 }
-async function refreshCounts() { if (!S.me) return; try { S.counts = await rpc('app_counts'); renderNav(); } catch (e) {} }
+async function refreshCounts() {
+  if (!S.me || role() === 'trader') return;
+  try { S.counts = await rpc('app_counts'); } catch (e) {}
+  if (isPortalStaff() && OFF.online) { try { S.counts = {...S.counts, ...(await rpcServer('app_portal_counts'))}; } catch (e) {} }
+  renderNav();
+}
 
 const V = {};
 function go(view, params = {}) {
@@ -3987,7 +4061,8 @@ function go(view, params = {}) {
   if (S.view === 'scan' && view !== 'scan') stopScanner();
   S.view = view; S.reload = null; renderNav();
   const main = $('#main'); main.innerHTML = '<div class="empty"><span class="spin"></span></div>'; window.scrollTo(0, 0);
-  Promise.resolve(V[view](main, params)).catch(e => { main.innerHTML = `<div class="note bad">${esc(e.message)}</div>`; });
+  const tok = S.goTok = (S.goTok || 0) + 1;   // a screen that finishes loading after the user moved on is ignored
+  Promise.resolve(V[view](main, params)).catch(e => { if (S.goTok === tok) main.innerHTML = `<div class="note bad">${esc(e.message)}</div>`; });
 }
 const searchBox = (id, val, ph) => `<div class="gsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="${id}" value="${esc(val || '')}" placeholder="${esc(ph)}" autocomplete="off" aria-label="${esc(ph)}"></div>`;
 const head = (title, sub, actions = '') => `<div class="head"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${actions ? `<div class="actions">${actions}</div>` : ''}</div>`;
@@ -4403,7 +4478,7 @@ function modal(html) {
 async function openNoc(id) {
   modal('<div class="sheet"><div class="sheet-body"><div class="empty"><span class="spin"></span></div></div></div>');
   try { renderNoc(await rpc('app_get_noc', {p_id: id})); }
-  catch (e) { modal(`<div class="sheet sm"><div class="sheet-body"><div class="note bad">${esc(e.message)}</div><button class="btn" onclick="closeModal()">Close</button></div></div>`); }
+  catch (e) { modal(`<div class="sheet sm"><div class="sheet-body"><div class="note bad">${esc(e.message)}</div><button class="btn" id="cx">Close</button></div></div>`); $('#cx').onclick = closeModal; }
 }
 function partyKV(n) {
   return n.noc_type === 'export'
@@ -4623,7 +4698,7 @@ V.users = async main => {
     '<button class="btn primary" id="uAdd">Add user</button>') + `
   <section class="card flush"><div class="tbl"><table class="data cards"><thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th><th>Last login</th><th></th></tr></thead><tbody>
     ${users.map(u => `<tr><td data-l="Username" class="nocno">${esc(u.username)}${u.is_me ? ' <span class="chip exp">You</span>' : ''}</td><td data-l="Name">${esc(u.full_name)}</td>
-      <td data-l="Role">${esc(ROLE[u.role] || u.role)}</td><td data-l="Status">${u.active ? '<span class="stamp st-approved">Active</span>' : '<span class="stamp st-rejected">Blocked</span>'}${u.active && u.must_change_password ? '<div class="small muted">Must change password</div>' : ''}</td>
+      <td data-l="Role">${esc(ROLE[u.role] || u.role)}${u.district ? `<div class="small muted">${esc(u.district)}</div>` : ''}</td><td data-l="Status">${u.active ? '<span class="stamp st-approved">Active</span>' : '<span class="stamp st-rejected">Blocked</span>'}${u.active && u.must_change_password ? '<div class="small muted">Must change password</div>' : ''}</td>
       <td data-l="Last login">${u.last_sign_in_at ? fmtDT(u.last_sign_in_at) : '—'}</td><td><button class="btn link" data-u="${esc(u.username)}">Edit</button></td></tr>`).join('')}
   </tbody></table></div></section>`;
   $('#uAdd').onclick = () => userForm(null, main);
@@ -4634,7 +4709,8 @@ function userForm(u, main) {
   modal(`<div class="sheet sm"><div class="sheet-head"><h2>${isNew ? 'Add user' : 'Edit ' + esc(u.username)}</h2><button class="x" id="cx">&times;</button></div>
     <form id="UF"><div class="sheet-body"><div class="g2">
       <div class="field"><label class="f" for="u1">Username</label><input type="text" id="u1" value="${esc(u.username || '')}" ${isNew ? '' : 'readonly'} autocapitalize="none" spellcheck="false"></div>
-      <div class="field"><label class="f" for="u3">Role</label><select id="u3">${['customs', 'incharge', 'supervisor', 'admin'].map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${ROLE[r]}</option>`).join('')}</select></div>
+      <div class="field"><label class="f" for="u3">Role</label><select id="u3">${['customs', 'incharge', 'supervisor', 'industries', 'nadra', 'dc', 'focal', 'admin'].map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${ROLE[r]}</option>`).join('')}</select></div>
+      <div class="field span2" id="u6w" ${u.role === 'dc' ? '' : 'hidden'}><label class="f" for="u6">District <i>(Deputy Commissioner)</i></label><select id="u6">${distOpts(u.district)}</select></div>
       <div class="field span2"><label class="f" for="u2">Full name <i>(printed on NOCs)</i></label><input type="text" id="u2" value="${esc(u.full_name || '')}"></div>
       <div class="field span2"><label class="f" for="u4">${isNew ? 'Password' : 'New password <i>(leave empty to keep the old one)</i>'}</label>
         <div class="row" style="flex-wrap:nowrap"><input type="text" id="u4" autocomplete="off" spellcheck="false"><button type="button" class="btn" id="u4g">Generate</button></div>
@@ -4644,12 +4720,16 @@ function userForm(u, main) {
     <div class="sheet-foot"><div class="row"><button class="btn primary" id="uS">Save</button><span class="spacer"></span><button type="button" class="btn" id="uC">Close</button></div></div></form></div>`);
   $('#cx').onclick = $('#uC').onclick = closeModal;
   $('#u4g').onclick = () => { $('#u4').value = genPassword(); };
+  $('#u3').onchange = () => { $('#u6w').hidden = $('#u3').value !== 'dc'; };
   if (isNew) $('#u4').value = genPassword();
   $('#UF').onsubmit = async e => {
     e.preventDefault();
-    const pw = $('#u4').value.trim(), uname = $('#u1').value.trim().toLowerCase();
-    const r = await busy($('#uS'), () => rpc('app_admin_save_user', {p_username: uname, p_full_name: $('#u2').value,
-      p_role: $('#u3').value, p_password: pw || null, p_active: $('#u5').value === 'true'}));
+    const pw = $('#u4').value.trim(), uname = $('#u1').value.trim().toLowerCase(), rl = $('#u3').value;
+    if (rl === 'dc' && !$('#u6').value) { toast('Choose the district of the Deputy Commissioner.', 'err'); return; }
+    const r = await busy($('#uS'), async () => {
+      const x = await rpc('app_admin_save_user', {p_username: uname, p_full_name: $('#u2').value, p_role: rl, p_password: pw || null, p_active: $('#u5').value === 'true'});
+      return rl === 'dc' ? rpc('app_admin_set_district', {p_username: uname, p_district: $('#u6').value}) : x;
+    });
     if (!r) return;
     closeModal(); V.users(main);
     if (pw) modal(`<div class="sheet sm"><div class="sheet-head"><h2>Login saved</h2><button class="x" id="cx">&times;</button></div>
@@ -4659,6 +4739,565 @@ function userForm(u, main) {
     else toast('Saved.', 'ok');
     if (pw) $('#cx').onclick = $('#ok').onclick = closeModal;
   };
+}
+
+/* =====================================================================
+   ONLINE PORTAL
+   Traders (importers / exporters) register and apply online; the
+   application passes Industries Department -> NADRA verification ->
+   Deputy Commissioner (district) -> Focal Person, then the NOC is issued.
+   Anyone can track an application with its number and the CNIC.
+   (Online only: these screens need the internet.)
+   ===================================================================== */
+const DISTRICTS = ['Awaran','Barkhan','Chagai','Chaman','Dera Bugti','Duki','Gwadar','Harnai','Hub','Jafarabad','Jhal Magsi','Kachhi','Kalat',
+  'Kech','Kharan','Khuzdar','Killa Abdullah','Killa Saifullah','Kohlu','Lasbela','Loralai','Mastung','Musakhel','Nasirabad','Nushki','Panjgur',
+  'Pishin','Quetta','Sherani','Sibi','Sohbatpur','Surab','Usta Muhammad','Washuk','Zhob','Ziarat'];
+const PORTAL_ROLES = ['industries', 'nadra', 'dc', 'focal'];
+const isPortalStaff = () => PORTAL_ROLES.includes(role()) || role() === 'admin';
+const APP_STATUS = {draft: 'Not submitted yet', pending_industries: 'With Industries Department', pending_nadra: 'With NADRA verification',
+  pending_dc: 'With Deputy Commissioner', pending_focal: 'With Focal Person', returned: 'Returned to applicant', approved: 'NOC issued',
+  rejected: 'Rejected', cancelled: 'Cancelled'};
+const REG_STATUS = {draft: 'Not submitted yet', submitted: 'Under review', returned: 'Returned for correction', approved: 'Approved', rejected: 'Rejected'};
+const astamp = (s, lg) => `<span class="stamp ast-${esc(s)}${lg ? ' lg' : ''}">${esc(APP_STATUS[s] || s)}</span>`;
+const rstamp = (s, lg) => `<span class="stamp rst-${esc(s)}${lg ? ' lg' : ''}">${esc(REG_STATUS[s] || s)}</span>`;
+const DOC = {photo: 'Passport-size photograph', cnic_front: 'CNIC - front side', cnic_back: 'CNIC - back side', ntn_cert: 'NTN certificate (FBR)',
+  chamber_cert: 'Chamber of Commerce membership certificate', invoice: 'Invoice / bill of the goods', vehicle_reg: 'Vehicle registration book'};
+const REG_DOCS = ['photo', 'cnic_front', 'cnic_back', 'ntn_cert', 'chamber_cert'], APP_DOCS = ['invoice', 'vehicle_reg'];
+const REG_TYPE = {importer: 'Importer', exporter: 'Exporter', both: 'Importer and exporter'};
+const STAGE_ROLE = {pending_industries: 'industries', pending_nadra: 'nadra', pending_dc: 'dc', pending_focal: 'focal'};
+const QUEUE_KEY = {industries: 'pending_industries', nadra: 'pending_nadra', dc: 'pending_dc', focal: 'pending_focal', admin: 'portal_open'};
+Object.assign(ACTION, {TRADER_REGISTERED: 'Registered online', TRADER_SUBMITTED: 'Registration submitted', TRADER_RESUBMITTED: 'Registration corrected and submitted again',
+  TRADER_UPDATED: 'Registration details changed', TRADER_APPROVED: 'Registration approved', TRADER_RETURNED: 'Registration returned for correction',
+  TRADER_REJECTED: 'Registration rejected', APP_CREATED: 'Application started', APP_UPDATED: 'Application changed', APP_SUBMITTED: 'Application submitted',
+  APP_RESUBMITTED: 'Corrected and submitted again', APP_FORWARDED: 'Checked by Industries Department, sent to NADRA', APP_NADRA_VERIFIED: 'Credentials verified by NADRA',
+  APP_NADRA_FAILED: 'NADRA verification failed', APP_DC_RECOMMENDED: 'Recommended by the Deputy Commissioner', APP_DC_NOT_RECOMMENDED: 'Not recommended by the Deputy Commissioner',
+  APP_APPROVED: 'Approved by the Focal Person - NOC issued', APP_RETURNED: 'Returned to the applicant for correction', APP_REJECTED: 'Rejected', APP_CANCELLED: 'Cancelled by the applicant'});
+Object.assign(ROLE, {industries: 'Industries Department', nadra: 'NADRA Verification', dc: 'Deputy Commissioner', focal: 'Focal Person', trader: 'Trader'});
+const isoToday = () => todayPK();
+const req = '<b class="req" aria-hidden="true">*</b>';
+const val = id => { const e = $('#' + id); return e ? String(e.value || '').trim() : ''; };
+
+/* ---------- files ---------- */
+const b64File = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
+// pictures are made smaller before upload; PDFs must be small already
+async function readDoc(file) {
+  if (!['image/jpeg', 'image/png', 'application/pdf'].includes(file.type)) throw new Error(`${file.name}: only JPG, PNG or PDF files are accepted.`);
+  if (file.type === 'application/pdf') {
+    if (file.size > 1200000) throw new Error(`${file.name}: the PDF is larger than 1.2 MB. Please scan it at a lower quality.`);
+    return {name: file.name, mime: file.type, data: await b64File(file)};
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error(`${file.name}: this picture could not be opened.`)); i.src = url; });
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+    let q = 0.82, out = c.toDataURL('image/jpeg', q);
+    while (out.length * 0.75 > 900000 && q > 0.35) { q -= 0.12; out = c.toDataURL('image/jpeg', q); }
+    return {name: file.name.replace(/\.[^.]+$/, '') + '.jpg', mime: 'image/jpeg', data: out.split(',')[1]};
+  } finally { URL.revokeObjectURL(url); }
+}
+async function viewDoc(id) {
+  const d = await rpcServer('app_get_doc', {p_id: id});
+  const bin = atob(d.data), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([u8], {type: d.mime}));
+  const v = document.createElement('div'); v.className = 'docview'; v.setAttribute('role', 'dialog');
+  v.innerHTML = `<div class="bar"><b>${esc(d.file_name)}</b><span class="spacer"></span><a class="btn" href="${url}" download="${esc(d.file_name)}">Download</a><button class="btn" type="button">Close</button></div>
+    <div class="body">${d.mime === 'application/pdf' ? `<iframe src="${url}" title="${esc(d.file_name)}"></iframe>` : `<img src="${url}" alt="${esc(d.file_name)}">`}</div>`;
+  document.body.appendChild(v);
+  $('button', v).onclick = () => { v.remove(); URL.revokeObjectURL(url); };
+}
+const docList = docs => docs && docs.length ? `<ul class="docs">${docs.map(d => `<li><span>${esc(DOC[d.kind] || d.kind)}</span>
+  <button type="button" class="btn link" data-doc="${esc(d.id)}">View</button></li>`).join('')}</ul>` : '<p class="muted small">No documents.</p>';
+const bindDocs = root => $$('[data-doc]', root).forEach(b => b.onclick = () => busy(b, () => viewDoc(b.dataset.doc)));
+// file inputs: required unless a file is already on record
+const docInputs = (kinds, have) => kinds.map(k => {
+  const d = (have || []).find(x => x.kind === k);
+  return `<div class="field docin"><label class="f" for="doc-${k}">${esc(DOC[k])} ${d ? '' : req}</label>
+    <input type="file" id="doc-${k}" data-kind="${k}" accept="image/jpeg,image/png,application/pdf">
+    <div class="hint">${d ? `On record: ${esc(d.file_name)} <button type="button" class="btn link" data-doc="${esc(d.id)}">View</button> - choose a file only to replace it.` : 'JPG, PNG or PDF. Pictures are made smaller automatically.'}</div></div>`;
+}).join('');
+async function collectDocs(kinds, have, errs) {
+  const out = [];
+  for (const k of kinds) {
+    const f = $('#doc-' + k).files[0];
+    if (!f) { if (!(have || []).some(x => x.kind === k)) errs.push(`${DOC[k]}: please choose the file.`); continue; }
+    try { out.push({kind: k, ...(await readDoc(f))}); } catch (e) { errs.push(e.message); }
+  }
+  return out;
+}
+async function uploadDocs(list, appId, progress) {
+  for (let i = 0; i < list.length; i++) {
+    if (progress) progress(`Uploading documents ${i + 1} of ${list.length}`);
+    await rpcServer('app_upload_doc', {p_kind: list[i].kind, p_file_name: list[i].name, p_mime: list[i].mime, p_data: list[i].data, p_app_id: appId || null});
+  }
+}
+const errBox = errs => errs.length ? `<div class="note bad" role="alert"><b>Please complete the form:</b><ul style="margin:6px 0 0;padding-left:20px">${errs.slice(0, 12).map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : '';
+document.addEventListener('input', e => { if (e.target && e.target.classList) e.target.classList.remove('bad-in'); }, true);
+document.addEventListener('change', e => { if (e.target && e.target.classList) e.target.classList.remove('bad-in'); }, true);
+function markBad(ids) { $$('.bad-in').forEach(e => e.classList.remove('bad-in')); ids.forEach(id => { const e = $('#' + id); if (e) e.classList.add('bad-in'); }); }
+
+/* ---------- progress of an application ---------- */
+const STEPS = [['submitted', 'Submitted', ['APP_SUBMITTED', 'APP_RESUBMITTED']], ['industries', 'Industries Department', ['APP_FORWARDED']],
+  ['nadra', 'NADRA verification', ['APP_NADRA_VERIFIED']], ['dc', 'Deputy Commissioner', ['APP_DC_RECOMMENDED']],
+  ['focal', 'Focal Person', ['APP_APPROVED']], ['noc', 'NOC issued', ['APP_APPROVED']]];
+function stepsHTML(a) {
+  const h = a.history || [], last = acts => { const x = h.filter(e => acts.includes(e.action)).pop(); return x ? x.at : null; };
+  const at = {pending_industries: 1, pending_nadra: 2, pending_dc: 3, pending_focal: 4, approved: 6}[a.status];
+  let failAt = -1;
+  if (a.status === 'rejected') {
+    const r = [...h].reverse().find(e => /APP_REJECTED|APP_NADRA_FAILED|APP_DC_NOT_RECOMMENDED/.test(e.action));
+    failAt = !r ? 1 : r.action === 'APP_NADRA_FAILED' ? 2 : r.action === 'APP_DC_NOT_RECOMMENDED' ? 3 : ({industries: 1, nadra: 2, dc: 3, focal: 4}[r.role] || 1);
+  }
+  return `<ol class="steps">${STEPS.map(([k, label, acts], i) => {
+    let cls = '', sub = '';
+    if (a.status === 'returned' && i === 0) { cls = 'back'; sub = 'Returned to you for correction'; }
+    else if (a.status === 'returned' || a.status === 'draft' || a.status === 'cancelled') { cls = i === 0 && a.status === 'draft' ? 'cur' : ''; }
+    else if (failAt >= 0) { cls = i < failAt ? 'done' : i === failAt ? 'fail' : ''; if (i === failAt) sub = 'Rejected here'; }
+    else if (at != null) { cls = i < at ? 'done' : i === at ? 'cur' : ''; if (i === at) sub = 'Now here'; }
+    const d = cls === 'done' ? last(acts) : null;
+    return `<li class="${cls}"><span>${esc(label)}</span><small>${d ? fmtD(d) : esc(sub)}</small></li>`;
+  }).join('')}</ol>`;
+}
+const timelineHTML = h => h && h.length ? `<ul class="timeline">${h.map(e => `<li><b>${esc(ACTION[e.action] || e.action)}</b>
+  <div class="small muted">${fmtDT(e.at)} - ${esc(ROLE[e.role] || e.role || '')}${e.by ? ': ' + esc(e.by) : ''}</div>${e.note ? `<div class="small">${esc(e.note)}</div>` : ''}</li>`).join('')}</ul>` : '';
+
+/* =====================================================================
+   PUBLIC PAGES (no login): register, track
+   ===================================================================== */
+function govFrame(inner) {
+  $('#app').innerHTML = `<div class="gov">
+    <header class="gov-head"><div class="gov-wrap"><img src="${LOGO}" alt="Emblem of the Government of Balochistan">
+      <div class="gov-title"><b>${ORG.gov}</b><span>${ORG.app}</span></div><div class="gov-ur" lang="ur" dir="rtl">حکومتِ بلوچستان</div></div></header>
+    <div class="gov-band"><div class="gov-wrap"><b>E-NOC Balochistan</b><span class="spacer"></span><button class="btn link light" id="toLogin" type="button">Back to login</button></div></div>
+    <div class="gov-main pub" role="main"><div class="gov-wrap">${inner}</div></div>
+    <footer class="gov-foot"><div class="gov-wrap"><span>&copy; ${new Date().getFullYear()} ${ORG.gov}</span><span>${ORG.app}</span></div></footer></div>`;
+  $('#toLogin').onclick = () => { history.replaceState(null, '', location.pathname + location.search); renderLogin(); };
+  window.scrollTo(0, 0);
+}
+const distOpts = v => `<option value="">Choose district</option>${DISTRICTS.map(d => `<option ${d === v ? 'selected' : ''}>${d}</option>`).join('')}`;
+const opt = (list, v, ph) => `<option value="">${ph}</option>${list.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('')}`;
+
+// registration form: new (public) or edit (trader, while draft / returned)
+function regFormHTML(t, isNew) {
+  t = t || {};
+  return `<form id="RF" novalidate>
+  <div id="rfErr"></div>
+  <section class="card"><div class="card-h"><span class="sec-n">1</span><h2>Register as</h2></div>
+    <div class="seg" role="radiogroup" aria-label="Register as">${Object.entries(REG_TYPE).map(([k, l]) => `<label><input type="radio" name="rt" value="${k}" ${t.reg_type === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
+    <div class="hint">An importer can apply for import NOCs, an exporter for export NOCs.</div></section>
+  <section class="card"><div class="card-h"><span class="sec-n">2</span><h2>Personal details</h2><span class="spacer"></span><span class="small muted">Exactly as on the CNIC</span></div>
+    <div class="g3">
+      <div class="field"><label class="f" for="r_name">Full name ${req}</label><input type="text" id="r_name" value="${esc(t.full_name || '')}" autocomplete="name"></div>
+      <div class="field"><label class="f" for="r_father">Father's / husband's name ${req}</label><input type="text" id="r_father" value="${esc(t.father_name || '')}"></div>
+      <div class="field"><label class="f" for="r_cnic">CNIC number ${req}</label><input type="text" id="r_cnic" inputmode="numeric" placeholder="00000-0000000-0" value="${esc(t.cnic ? fmtCNIC(t.cnic) : '')}" ${isNew ? '' : 'readonly'}></div>
+      <div class="field"><label class="f" for="r_exp">CNIC expiry date ${req}</label><input id="r_exp" type="date" value="${esc(t.cnic_expiry || '')}"></div>
+      <div class="field"><label class="f" for="r_dob">Date of birth ${req}</label><input id="r_dob" type="date" value="${esc(t.dob || '')}"></div>
+      <div class="field"><label class="f" for="r_gender">Gender ${req}</label><select id="r_gender">${opt(['Male', 'Female', 'Other'], t.gender, 'Choose')}</select></div>
+    </div></section>
+  <section class="card"><div class="card-h"><span class="sec-n">3</span><h2>Contact and address</h2></div>
+    <div class="g3">
+      <div class="field"><label class="f" for="r_mob">Mobile number ${req}</label><input type="text" id="r_mob" inputmode="tel" placeholder="0300-1234567" value="${esc(t.mobile || '')}"></div>
+      <div class="field"><label class="f" for="r_email">Email ${req}</label><input id="r_email" type="email" value="${esc(t.email || '')}" autocomplete="email"></div>
+      <div class="field"><label class="f" for="r_dist">District ${req}</label><select id="r_dist">${distOpts(t.district)}</select></div>
+      <div class="field"><label class="f" for="r_teh">Tehsil ${req}</label><input type="text" id="r_teh" value="${esc(t.tehsil || '')}"></div>
+      <div class="field span2"><label class="f" for="r_addr">Home address (full) ${req}</label><input type="text" id="r_addr" value="${esc(t.address || '')}" autocomplete="street-address"></div>
+    </div></section>
+  <section class="card"><div class="card-h"><span class="sec-n">4</span><h2>Business details</h2></div>
+    <div class="g3">
+      <div class="field"><label class="f" for="r_biz">Business / firm name ${req}</label><input type="text" id="r_biz" value="${esc(t.business_name || '')}"></div>
+      <div class="field"><label class="f" for="r_btype">Business type ${req}</label><select id="r_btype">${opt(['Sole proprietor', 'Partnership', 'Private limited company', 'Other'], t.business_type, 'Choose')}</select></div>
+      <div class="field"><label class="f" for="r_ntn">NTN (FBR) ${req}</label><input type="text" id="r_ntn" placeholder="1234567-8" value="${esc(t.ntn || '')}"><div class="hint">Individuals may enter their CNIC number.</div></div>
+      <div class="field"><label class="f" for="r_cc">Chamber of Commerce membership no. ${req}</label><input type="text" id="r_cc" value="${esc(t.chamber_no || '')}"></div>
+      <div class="field span2"><label class="f" for="r_baddr">Business address (full) ${req}</label><input type="text" id="r_baddr" value="${esc(t.business_address || '')}"></div>
+      <div class="field span3"><label class="f" for="r_goods">Main goods you trade ${req}</label><input type="text" id="r_goods" placeholder="e.g. fresh fruit, vegetables, cement" value="${esc(t.trade_goods || '')}"></div>
+    </div></section>
+  <section class="card"><div class="card-h"><span class="sec-n">5</span><h2>Documents</h2><span class="spacer"></span><span class="small muted">Clear scans or photos</span></div>
+    <div class="g2">${docInputs(REG_DOCS, t.docs)}</div></section>
+  ${isNew ? `<section class="card"><div class="card-h"><span class="sec-n">6</span><h2>Your login</h2></div>
+    <p class="small muted" style="margin-top:0">You will log in with your <b>CNIC number</b> and this password.</p>
+    <div class="g2">
+      <div class="field"><label class="f" for="r_pw">Password ${req}</label><input id="r_pw" type="password" autocomplete="new-password"><div class="hint">10+ characters with a capital letter, a small letter, a number and a symbol.</div></div>
+      <div class="field"><label class="f" for="r_pw2">Type the password again ${req}</label><input id="r_pw2" type="password" autocomplete="new-password"></div>
+    </div></section>` : ''}
+  <section class="card"><label class="decl"><input type="checkbox" id="r_decl"> <span>I declare that the information and documents given above are true and correct. I understand that false information may lead to rejection of the registration and action under the law.</span></label></section>
+  <div class="row"><button class="btn primary big" id="rfGo">${isNew ? 'Register and submit' : 'Save and submit for approval'}</button>${isNew ? '' : '<button type="button" class="btn big" id="rfSave">Save without submitting</button>'}</div>
+  </form>`;
+}
+function readRegForm(isNew) {
+  const errs = [], bad = [];
+  const p = {reg_type: ($('input[name=rt]:checked') || {}).value || '', full_name: val('r_name'), father_name: val('r_father'), cnic: digits(val('r_cnic')),
+    cnic_expiry: val('r_exp'), dob: val('r_dob'), gender: val('r_gender'), mobile: val('r_mob'), email: val('r_email'), district: val('r_dist'),
+    tehsil: val('r_teh'), address: val('r_addr'), business_name: val('r_biz'), business_type: val('r_btype'), ntn: val('r_ntn'),
+    chamber_no: val('r_cc'), business_address: val('r_baddr'), trade_goods: val('r_goods'), declaration: $('#r_decl').checked};
+  const need = (ok, id, msg) => { if (!ok) { errs.push(msg); bad.push(id); } };
+  need(p.reg_type, 'rt', 'Choose importer, exporter or both.');
+  need(p.full_name.length >= 3 && /^[A-Za-z .'-]+$/.test(p.full_name), 'r_name', 'Full name (letters only, as on the CNIC).');
+  need(p.father_name.length >= 3 && /^[A-Za-z .'-]+$/.test(p.father_name), 'r_father', "Father's / husband's name (letters only).");
+  need(p.cnic.length === 13, 'r_cnic', 'CNIC number: 13 digits.');
+  need(p.cnic_expiry && p.cnic_expiry >= isoToday(), 'r_exp', 'CNIC expiry date (the CNIC must not be expired).');
+  need(p.dob && p.dob <= addDays(isoToday(), -18 * 365 - 4), 'r_dob', 'Date of birth (18 years or older).');
+  need(p.gender, 'r_gender', 'Gender.');
+  need(/^(03\d{9}|923\d{9})$/.test(digits(p.mobile)), 'r_mob', 'Mobile number like 0300-1234567.');
+  need(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(p.email), 'r_email', 'A valid email address.');
+  need(p.district, 'r_dist', 'District.'); need(p.tehsil.length >= 3, 'r_teh', 'Tehsil.');
+  need(p.address.length >= 10, 'r_addr', 'Home address in full.');
+  need(p.business_name.length >= 3, 'r_biz', 'Business / firm name.'); need(p.business_type, 'r_btype', 'Business type.');
+  need([7, 8, 13].includes(digits(p.ntn).length), 'r_ntn', 'NTN: 8 digits (1234567-8), or the CNIC for individuals.');
+  need(p.chamber_no.length >= 3, 'r_cc', 'Chamber of Commerce membership number.');
+  need(p.business_address.length >= 10, 'r_baddr', 'Business address in full.'); need(p.trade_goods.length >= 3, 'r_goods', 'Main goods you trade.');
+  if (isNew) {
+    const pw = $('#r_pw').value;
+    need(pw.length >= 10 && /[A-Z]/.test(pw) && /[a-z]/.test(pw) && /\d/.test(pw) && /[^A-Za-z0-9]/.test(pw), 'r_pw', 'Password: 10+ characters with a capital, a small letter, a number and a symbol.');
+    need(pw && pw === $('#r_pw2').value, 'r_pw2', 'The two passwords do not match.');
+    p._pw = pw;
+  }
+  need(p.declaration, 'r_decl', 'Tick the declaration.');
+  return {p, errs, bad};
+}
+
+function renderRegister() {
+  if (location.hash !== '#register') history.replaceState(null, '', '#register');
+  govFrame(`<div class="pubhead"><h1>Register as importer / exporter</h1>
+    <p>Fill in every field and upload the documents. The Industries Department checks your registration; after approval you can apply for NOCs online. All fields are required.</p></div>
+    ${navigator.onLine ? '' : '<div class="note warn">Registration needs an internet connection.</div>'}${regFormHTML(null, true)}`);
+  bindDocs($('#RF')); cnicInput($('#r_cnic'));
+  $('#RF').onsubmit = async e => {
+    e.preventDefault();
+    const {p, errs, bad} = readRegForm(true), pw = p._pw; delete p._pw;
+    const docs = await collectDocs(REG_DOCS, [], errs);
+    markBad(bad); $('#rfErr').innerHTML = errBox(errs);
+    if (errs.length) { $('#rfErr').scrollIntoView({block: 'start'}); return; }
+    const b = $('#rfGo'), say = m => { b.innerHTML = `<span class="spin"></span> ${esc(m)}`; };
+    b.disabled = true;
+    try {
+      say('Creating your account');
+      const r = await rpcServer('app_register', {p, p_password: pw});
+      say('Logging in');
+      const {error} = await sb.auth.signInWithPassword({email: `${r.username}@${CONFIG.EMAIL_DOMAIN}`, password: pw});
+      if (error) throw new Error(error.message);
+      OFF.pw = {email: `${r.username}@${CONFIG.EMAIL_DOMAIN}`, password: pw};
+      await uploadDocs(docs, null, say);
+      say('Submitting');
+      await rpcServer('app_submit_registration');
+      history.replaceState(null, '', location.pathname + location.search);
+      await enter();
+      modal(`<div class="sheet sm"><div class="sheet-head"><h2>Registration submitted</h2><button class="x" id="cx">&times;</button></div>
+        <div class="sheet-body"><p style="margin-top:0">Your registration number is <b class="nocno">${esc(r.reg_no)}</b>.</p>
+        <p>The Industries Department will check it. You can see the result here when you log in with your <b>CNIC</b> and password.</p></div>
+        <div class="sheet-foot"><div class="row"><span class="spacer"></span><button class="btn primary" id="ok">OK</button></div></div></div>`);
+      $('#cx').onclick = $('#ok').onclick = closeModal;
+    } catch (x) {
+      $('#rfErr').innerHTML = `<div class="note bad" role="alert">${esc(x.network ? 'No internet connection. Please try again.' : x.message)}</div>`;
+      $('#rfErr').scrollIntoView({block: 'start'});
+      // the account may already exist: log in to finish uploading the documents
+      if (S.me == null && (await sb.auth.getSession().then(r => r.data.session).catch(() => null))) { try { await enter(); toast('Your account was created. Please upload the documents and submit.', 'err'); go('profile'); } catch (y) {} }
+    } finally { if (document.body.contains(b)) { b.disabled = false; b.textContent = 'Register and submit'; } }
+  };
+}
+
+function renderTrack(prefill) {
+  if (location.hash !== '#track') history.replaceState(null, '', '#track');
+  govFrame(`<div class="pubhead"><h1>Track an application</h1><p>Enter the application number and the applicant's CNIC to see where the NOC application is.</p></div>
+    <section class="card" style="max-width:720px"><form id="TF" class="g3" novalidate>
+      <div class="field"><label class="f" for="t_no">Application number</label><input type="text" id="t_no" placeholder="APP-2026-000001" value="${esc(prefill || '')}" style="text-transform:uppercase"></div>
+      <div class="field"><label class="f" for="t_cnic">Applicant's CNIC</label><input type="text" id="t_cnic" inputmode="numeric" placeholder="00000-0000000-0"></div>
+      <div class="field" style="align-self:end"><button class="btn primary wide" id="tGo">Track</button></div></form></section>
+    <div id="tOut" style="max-width:980px"></div>`);
+  cnicInput($('#t_cnic'));
+  $('#TF').onsubmit = async e => {
+    e.preventDefault();
+    const out = $('#tOut');
+    const r = await busy($('#tGo'), () => rpcServer('app_track', {p_app_no: val('t_no'), p_cnic: val('t_cnic')}));
+    if (!r) return;
+    out.innerHTML = `<section class="card"><div class="row" style="margin-bottom:6px"><h2 style="margin:0">${esc(r.app_no)}</h2>${typeChip(r.noc_type)}<span class="spacer"></span>${astamp(r.status, true)}</div>
+      <p class="muted" style="margin:0 0 16px">Applicant ${esc(r.applicant)} - district ${esc(r.district)} - submitted ${fmtDT(r.submitted_at)} - last change ${fmtDT(r.updated_at)}</p>
+      ${stepsHTML(r)}
+      ${r.noc_no ? `<div class="note good"><b>NOC ${esc(r.noc_no)}</b> issued, valid until ${fmtD(r.valid_until)}. The applicant can print it after logging in.</div>` : ''}
+      ${r.status === 'returned' ? '<div class="note warn">The application was returned for correction. The applicant should log in, correct it and submit it again.</div>' : ''}
+      <div class="subh">Steps</div>${timelineHTML(r.history)}</section>`;
+  };
+  if (prefill) $('#t_cnic').focus();
+}
+
+/* =====================================================================
+   TRADER ACCOUNT
+   ===================================================================== */
+async function traderData(force) {
+  if (!S.th || force) { S.th = await rpcServer('app_trader_home'); S.lk = {items: S.th.items, settings: {}}; S.me.trader = {...S.me.trader, status: S.th.trader.status}; }
+  return S.th;
+}
+const appRows = (list, staff) => list.length ? `<div class="tbl"><table class="data cards"><thead><tr><th>Application</th><th>Date</th>${staff ? '<th>Applicant</th><th>District</th>' : ''}<th>Vehicle</th><th>Status</th></tr></thead><tbody>
+  ${list.map(a => `<tr class="click" tabindex="0" data-app="${esc(a.id)}"><td data-l="Application"><span class="nocno">${esc(a.app_no)}</span> ${typeChip(a.noc_type)}${a.noc_no ? `<div class="small muted">NOC ${esc(a.noc_no)}</div>` : ''}</td>
+    <td data-l="Date">${fmtDT(a.submitted_at || a.created_at)}</td>
+    ${staff ? `<td data-l="Applicant">${esc(a.trader_name)}<div class="small muted">${esc(a.business_name)} - ${fmtCNIC(a.cnic)}</div></td><td data-l="District">${esc(a.district)}</td>` : ''}
+    <td data-l="Vehicle">${esc(a.vehicle_no)}</td><td data-l="Status">${astamp(a.status)}</td></tr>`).join('')}</tbody></table></div>`
+  : '<div class="empty">No applications.</div>';
+const bindApps = (root, fn) => $$('tr[data-app]', root).forEach(tr => { tr.onclick = () => fn(tr.dataset.app); tr.onkeydown = e => { if (e.key === 'Enter') fn(tr.dataset.app); }; });
+
+V.thome = async main => {
+  const th = await traderData(true), t = th.trader, apps = th.applications;
+  const open = apps.filter(a => /^pending_/.test(a.status)).length, ret = apps.filter(a => a.status === 'returned').length, ok = apps.filter(a => a.status === 'approved').length;
+  main.innerHTML = head(`Assalam-o-Alaikum, ${esc(t.full_name)}`, `${esc(t.business_name)} - registration ${esc(t.reg_no)}`,
+    t.status === 'approved' ? '<button class="btn primary big" id="cta1">Apply for NOC</button>' : '') + `
+    <section class="card"><div class="row"><h2 style="margin:0">Registration</h2><span class="spacer"></span>${rstamp(t.status, true)}</div>
+      <p class="muted" style="margin:8px 0 0">${t.status === 'approved' ? `Approved - you can apply for ${t.reg_type === 'both' ? 'import and export' : t.reg_type === 'importer' ? 'import' : 'export'} NOCs.`
+        : t.status === 'submitted' ? 'The Industries Department is checking your registration. You can apply for NOCs after it is approved.'
+        : t.status === 'returned' ? 'Your registration was returned for correction. Open it, correct it and submit it again.'
+        : t.status === 'rejected' ? 'Your registration was rejected. Contact the Industries Department.'
+        : 'Your registration is not submitted yet. Complete the details and documents and submit it.'}</p>
+      ${t.note ? `<div class="note ${t.status === 'approved' ? 'good' : 'warn'}" style="margin:12px 0 0"><b>Industries Department:</b> ${esc(t.note)}</div>` : ''}
+      ${['draft', 'returned'].includes(t.status) ? '<button class="btn primary" id="toProf" style="margin-top:12px">Complete my registration</button>' : ''}</section>
+    <div class="tiles"><div class="tile"><b>${open}</b><span>In process</span></div><div class="tile"><b>${ret}</b><span>Returned to me</span></div>
+      <div class="tile"><b>${ok}</b><span>NOCs issued</span></div><div class="tile"><b>${apps.length}</b><span>All applications</span></div></div>
+    <section class="card flush"><div class="card-h"><h2>My latest applications</h2><span class="spacer"></span><button class="btn link" id="allA">See all</button></div>${appRows(apps.slice(0, 8), false)}</section>`;
+  if ($('#cta1')) $('#cta1').onclick = () => go('apply');
+  if ($('#toProf')) $('#toProf').onclick = () => go('profile');
+  $('#allA').onclick = () => go('myapps');
+  bindApps(main, id => go('myapp', {id}));
+};
+
+V.profile = async main => {
+  const th = await traderData(true), t = th.trader, edit = ['draft', 'returned'].includes(t.status);
+  if (edit) {
+    main.innerHTML = head('My registration', `${esc(t.reg_no)} - ${esc(REG_STATUS[t.status])}`) +
+      (t.note ? `<div class="note warn"><b>Industries Department:</b> ${esc(t.note)}</div>` : '') + regFormHTML(t, false);
+    bindDocs(main);
+    const save = async submit => {
+      const {p, errs, bad} = readRegForm(false); if (!submit) p.declaration = p.declaration || true;
+      const docs = await collectDocs(REG_DOCS, t.docs, submit ? errs : []);
+      markBad(bad); $('#rfErr').innerHTML = errBox(errs);
+      if (errs.length) { $('#rfErr').scrollIntoView({block: 'start'}); return; }
+      const b = submit ? $('#rfGo') : $('#rfSave');
+      const r = await busy(b, async () => {
+        await rpcServer('app_update_registration', {p}); await uploadDocs(docs, null);
+        if (submit) await rpcServer('app_submit_registration'); return true;
+      });
+      if (r) { toast(submit ? 'Registration submitted to the Industries Department.' : 'Saved.', 'ok'); go(submit ? 'thome' : 'profile'); }
+    };
+    $('#RF').onsubmit = e => { e.preventDefault(); save(true); };
+    $('#rfSave').onclick = () => save(false);
+    return;
+  }
+  main.innerHTML = head('My registration', `${esc(t.reg_no)}`, rstamp(t.status, true)) + `
+    ${t.note ? `<div class="note ${t.status === 'approved' ? 'good' : 'warn'}"><b>Industries Department:</b> ${esc(t.note)}</div>` : ''}
+    <section class="card">${regKV(t)}<div class="subh">Documents</div>${docList(t.docs)}<div class="subh">History</div>${timelineHTML(t.history)}</section>`;
+  bindDocs(main);
+};
+function regKV(t) {
+  const kv = (l, v) => `<div><dt>${l}</dt><dd>${esc(v || '—')}</dd></div>`;
+  return `<div class="subh">Personal</div><dl class="kv">${kv('Registered as', REG_TYPE[t.reg_type])}${kv('Full name', t.full_name)}${kv("Father's / husband's name", t.father_name)}
+    ${kv('CNIC', fmtCNIC(t.cnic))}${kv('CNIC expiry', fmtD(t.cnic_expiry))}${kv('Date of birth', fmtD(t.dob))}${kv('Gender', t.gender)}</dl>
+    <div class="subh">Contact</div><dl class="kv">${kv('Mobile', t.mobile)}${kv('Email', t.email)}${kv('District', t.district)}${kv('Tehsil', t.tehsil)}${kv('Home address', t.address)}</dl>
+    <div class="subh">Business</div><dl class="kv">${kv('Business / firm', t.business_name)}${kv('Business type', t.business_type)}${kv('NTN', t.ntn)}
+    ${kv('Chamber membership no.', t.chamber_no)}${kv('Business address', t.business_address)}${kv('Main goods', t.trade_goods)}</dl>`;
+}
+
+V.apply = async (main, params = {}) => {
+  const th = await traderData(true), t = th.trader;
+  if (t.status !== 'approved') { main.innerHTML = head('Apply for NOC') + `<div class="note warn">Your registration must be approved by the Industries Department before you can apply. ${rstamp(t.status)}</div>`; return; }
+  const a = params.id ? await rpcServer('app_my_application', {p_id: params.id}) : null;
+  if (a && !['draft', 'returned'].includes(a.status)) { go('myapp', {id: a.id}); return; }
+  const types = t.reg_type === 'both' ? ['import', 'export'] : [t.reg_type === 'importer' ? 'import' : 'export'];
+  let type = a ? a.noc_type : types[0];
+  main.innerHTML = head(a ? `Application ${esc(a.app_no)}` : 'Apply for NOC', a && a.status === 'returned' ? 'Correct what was asked and submit again.' : 'All fields are required. The application goes to the Industries Department, NADRA verification, the Deputy Commissioner and the Focal Person.') + `
+    ${a && a.note ? `<div class="note warn"><b>Returned:</b> ${esc(a.note)}</div>` : ''}
+    <form id="AF" novalidate><div id="afErr"></div>
+    <section class="card"><div class="card-h"><span class="sec-n">1</span><h2>NOC type</h2></div>
+      <div class="seg" role="radiogroup" aria-label="NOC type">${types.map(k => `<label><input type="radio" name="nt" value="${k}" ${k === type ? 'checked' : ''}><span>${k === 'import' ? 'Import NOC' : 'Export NOC'}</span></label>`).join('')}</div>
+      <div class="g2" style="margin-top:14px"><div class="field"><label class="f" for="a_dist">Concerned district (Deputy Commissioner) ${req}</label><select id="a_dist">${distOpts(a ? a.district : t.district)}</select></div>
+        <div class="field"><label class="f" for="a_date">Expected crossing date ${req}</label><input id="a_date" type="date" min="${isoToday()}" max="${addDays(isoToday(), 60)}" value="${esc(a ? a.crossing_date : '')}"></div></div></section>
+    <section class="card"><div class="card-h"><span class="sec-n">2</span><h2>Vehicle and driver</h2></div>
+      <div class="g3">
+        <div class="field"><label class="f" for="a_vn">Vehicle number ${req}</label><input type="text" id="a_vn" style="text-transform:uppercase" value="${esc(a ? a.vehicle_no : '')}"></div>
+        <div class="field"><label class="f" for="a_vt">Vehicle type ${req}</label><select id="a_vt">${opt(['Truck', 'Trailer', 'Pickup', 'Container', 'Other'], a && a.vehicle_type, 'Choose')}</select></div>
+        <div class="field"><label class="f" for="a_dn">Driver name ${req}</label><input type="text" id="a_dn" value="${esc(a ? a.driver_name : '')}"></div>
+        <div class="field"><label class="f" for="a_dc">Driver CNIC ${req}</label><input type="text" id="a_dc" inputmode="numeric" placeholder="00000-0000000-0" value="${esc(a ? fmtCNIC(a.driver_cnic) : '')}"></div>
+        <div class="field"><label class="f" for="a_dm">Driver mobile ${req}</label><input type="text" id="a_dm" inputmode="tel" placeholder="0300-1234567" value="${esc(a ? a.driver_mobile : '')}"></div>
+      </div></section>
+    <section class="card"><div class="card-h"><span class="sec-n">3</span><h2>Goods</h2><span class="spacer"></span><span class="small muted" id="glist"></span></div><div id="gwrap"></div>
+      <div class="g3" style="margin-top:14px">
+        <div class="field"><label class="f" for="a_inv">Invoice / bill number ${req}</label><input type="text" id="a_inv" value="${esc(a ? a.invoice_no : '')}"></div>
+        <div class="field"><label class="f" for="a_val">Total value of goods (Rs) ${req}</label><input id="a_val" type="number" min="1" step="any" inputmode="decimal" value="${esc(a ? a.goods_value : '')}"></div>
+        <div class="field"><label class="f" for="a_rem">Remarks <i>(optional)</i></label><input type="text" id="a_rem" maxlength="300" value="${esc(a && a.remarks || '')}"></div>
+      </div></section>
+    <section class="card"><div class="card-h"><span class="sec-n">4</span><h2>Documents</h2></div><div class="g2">${docInputs(APP_DOCS, a && a.docs)}</div></section>
+    <section class="card"><label class="decl"><input type="checkbox" id="a_decl"> <span>I declare that the goods, vehicle and documents given above are true and correct, and that the goods are not banned for ${type === 'export' ? 'export' : 'import'}.</span></label></section>
+    <div class="row"><button class="btn primary big" id="afGo">${a && a.status === 'returned' ? 'Submit again' : 'Submit application'}</button>${a ? '<button type="button" class="btn big" id="afCancel">Cancel this application</button>' : ''}</div></form>`;
+  bindDocs(main); cnicInput($('#a_dc'));
+  let getLines;
+  const goods = (init) => { $('#gwrap').innerHTML = goodsHTML; $('#glist').textContent = type === 'import' ? 'Import list' : 'Export list';
+    getLines = goodsEditor($('#gb'), $('#ga'), type, init, () => {}); };
+  goods(a && a.noc_type === type ? a.items : null);
+  $$('input[name=nt]').forEach(r => r.onchange = () => { type = r.value; goods(null); });
+  if ($('#afCancel')) $('#afCancel').onclick = () => cancelApp(a);
+  $('#AF').onsubmit = async e => {
+    e.preventDefault();
+    const errs = [], bad = [], need = (ok, id, m) => { if (!ok) { errs.push(m); bad.push(id); } };
+    const lines = getLines().filter(l => l.item_id || l.quantity);
+    const p = {noc_type: type, district: val('a_dist'), crossing_date: val('a_date'), vehicle_no: val('a_vn'), vehicle_type: val('a_vt'),
+      driver_name: val('a_dn'), driver_cnic: digits(val('a_dc')), driver_mobile: val('a_dm'), invoice_no: val('a_inv'), goods_value: val('a_val'),
+      remarks: val('a_rem'), items: lines.map(l => ({...l, quantity: Number(l.quantity)})), declaration: $('#a_decl').checked};
+    need(p.district, 'a_dist', 'Concerned district.');
+    need(p.crossing_date && p.crossing_date >= isoToday() && p.crossing_date <= addDays(isoToday(), 60), 'a_date', 'Expected crossing date (today to 60 days ahead).');
+    need(p.vehicle_no.length >= 3, 'a_vn', 'Vehicle number.'); need(p.vehicle_type, 'a_vt', 'Vehicle type.');
+    need(p.driver_name.length >= 3, 'a_dn', 'Driver name.'); need(p.driver_cnic.length === 13, 'a_dc', 'Driver CNIC: 13 digits.');
+    need(/^(03\d{9}|923\d{9})$/.test(digits(p.driver_mobile)), 'a_dm', 'Driver mobile like 0300-1234567.');
+    if (!lines.length) errs.push('Add at least one item of goods.'); errs.push(...goodsErrors(lines));
+    need(p.invoice_no.length >= 2, 'a_inv', 'Invoice / bill number.'); need(Number(p.goods_value) > 0, 'a_val', 'Total value of goods.');
+    need(p.declaration, 'a_decl', 'Tick the declaration.');
+    const docs = await collectDocs(APP_DOCS, a && a.docs, errs);
+    markBad(bad); $('#afErr').innerHTML = errBox(errs);
+    if (errs.length) { $('#afErr').scrollIntoView({block: 'start'}); return; }
+    const b = $('#afGo');
+    const r = await busy(b, async () => {
+      const x = a ? await rpcServer('app_update_application', {p_id: a.id, p}) : await rpcServer('app_apply', {p});
+      await uploadDocs(docs, x.id);
+      return rpcServer('app_submit_application', {p_id: x.id});
+    });
+    if (!r) { S.th = null; return; }
+    main.innerHTML = `<section class="card" style="max-width:660px;padding:30px">
+      <div class="row" style="margin-bottom:12px"><h1 style="font-size:1.6rem">Application submitted</h1>${astamp(r.status, true)}</div>
+      <p style="font-size:1.15rem;margin:0 0 8px"><span class="nocno">${esc(r.app_no)}</span> ${typeChip(r.noc_type)} - vehicle ${esc(r.vehicle_no)}</p>
+      <p class="muted" style="margin:0 0 20px">Keep the application number. You can follow it under "My applications", or on the login page with "Track an application".</p>
+      <div class="row"><button class="btn primary" id="vw">Follow this application</button><button class="btn" id="an">Apply for another</button></div></section>`;
+    $('#vw').onclick = () => go('myapp', {id: r.id}); $('#an').onclick = () => go('apply');
+  };
+};
+function cancelApp(a) {
+  modal(`<div class="sheet sm"><div class="sheet-head"><h2>Cancel ${esc(a.app_no)}?</h2><button class="x" id="cx">&times;</button></div>
+    <div class="sheet-body"><div class="field"><label class="f" for="cr">Reason</label><input type="text" id="cr" maxlength="200"></div></div>
+    <div class="sheet-foot"><div class="row"><button class="btn danger" id="cy">Cancel the application</button><span class="spacer"></span><button class="btn" id="cn">Keep it</button></div></div></div>`);
+  $('#cx').onclick = $('#cn').onclick = closeModal;
+  $('#cy').onclick = async () => { const r = await busy($('#cy'), () => rpcServer('app_cancel_application', {p_id: a.id, p_reason: val('cr')})); if (r) { closeModal(); toast('Application cancelled.', 'ok'); go('myapps'); } };
+}
+
+V.myapps = async main => {
+  const th = await traderData(true);
+  main.innerHTML = head('My applications', 'Every NOC application and where it is now.', th.trader.status === 'approved' ? '<button class="btn primary" id="cta1">Apply for NOC</button>' : '') +
+    `<section class="card flush">${appRows(th.applications, false)}</section>`;
+  if ($('#cta1')) $('#cta1').onclick = () => go('apply');
+  bindApps(main, id => go('myapp', {id}));
+};
+V.myapp = async (main, params = {}) => {
+  const a = await rpcServer('app_my_application', {p_id: params.id});
+  main.innerHTML = head(`Application ${esc(a.app_no)}`, `${a.noc_type === 'import' ? 'Import' : 'Export'} NOC - district ${esc(a.district)}`, astamp(a.status, true)) + `
+    <section class="card">${stepsHTML(a)}
+      ${a.status === 'returned' ? `<div class="note warn"><b>Returned for correction:</b> ${esc(a.note || '')}</div>` : ''}
+      ${a.status === 'rejected' ? `<div class="note bad"><b>Rejected:</b> ${esc(a.note || '')}</div>` : ''}
+      ${a.noc ? `<div class="note good"><b>NOC ${esc(a.noc.noc_no)}</b> issued - valid until ${fmtD(a.noc.valid_until)}. Print it and give it to the driver; it is checked at the border gate.</div>` : ''}
+      <div class="row">${a.noc ? '<button class="btn brass big" id="pNoc">Print NOC</button>' : ''}
+        ${['draft', 'returned'].includes(a.status) ? `<button class="btn primary" id="edA">${a.status === 'draft' ? 'Complete and submit' : 'Correct and submit again'}</button>` : ''}
+        ${!['approved', 'rejected', 'cancelled'].includes(a.status) ? '<button class="btn" id="cnA">Cancel application</button>' : ''}</div></section>
+    <section class="card">${appKV(a)}<div class="subh">Documents</div>${docList(a.docs)}<div class="subh">History</div>${timelineHTML(a.history)}</section>`;
+  bindDocs(main);
+  if ($('#pNoc')) $('#pNoc').onclick = () => busy($('#pNoc'), async () => printNoc(await rpcServer('app_my_noc', {p_app_id: a.id})));
+  if ($('#edA')) $('#edA').onclick = () => go('apply', {id: a.id});
+  if ($('#cnA')) $('#cnA').onclick = () => cancelApp(a);
+};
+function appKV(a) {
+  const kv = (l, v) => `<div><dt>${l}</dt><dd>${esc(v || '—')}</dd></div>`;
+  return `<div class="subh">Vehicle and driver</div><dl class="kv">${kv('Vehicle', a.vehicle_no)}${kv('Vehicle type', a.vehicle_type)}${kv('Driver', a.driver_name)}
+    ${kv('Driver CNIC', fmtCNIC(a.driver_cnic))}${kv('Driver mobile', a.driver_mobile)}${kv('Expected crossing', fmtD(a.crossing_date))}</dl>
+    <div class="subh">Goods</div><table class="data" style="margin-bottom:12px"><thead><tr><th>#</th><th>Item</th><th class="num">Quantity</th><th>Unit</th></tr></thead><tbody>
+    ${(a.items || []).map((i, n) => `<tr><td>${n + 1}</td><td>${esc(i.item_name)} <span class="small muted">${esc(i.item_code)}</span></td><td class="num">${fmtQty(i.quantity)}</td><td>${esc(i.unit)}</td></tr>`).join('')}</tbody></table>
+    <dl class="kv">${kv('Invoice / bill no.', a.invoice_no)}${kv('Value of goods', fmtRs(a.goods_value))}${kv('Remarks', a.remarks)}</dl>`;
+}
+
+/* =====================================================================
+   OFFICERS: registrations and online applications
+   ===================================================================== */
+V.regs = async (main, params = {}) => {
+  if (!OFF.online) throw needNet();
+  const st = params.status ?? 'submitted';
+  main.innerHTML = head('Registrations', 'Importers and exporters who registered online. The Industries Department approves, returns or rejects them.') + `
+    <div class="tabs" role="tablist">${[['submitted', 'Waiting'], ['approved', 'Approved'], ['returned', 'Returned'], ['rejected', 'Rejected'], ['', 'All']].map(([k, l]) =>
+      `<button role="tab" data-s="${k}" aria-selected="${k === st}">${l}</button>`).join('')}</div>
+    <section class="card flush"><div style="padding:14px 16px 0">${searchBox('rq', params.q, 'Search name, firm, CNIC or registration no.')}</div><div id="rl"><div class="empty"><span class="spin"></span></div></div></section>`;
+  $$('.tabs button', main).forEach(b => b.onclick = () => go('regs', {status: b.dataset.s}));
+  const load = async () => {
+    const rows = await rpcServer('app_list_registrations', {p_status: st, p_search: val('rq') || null});
+    if (!$('#rl')) return;
+    $('#rl').innerHTML = rows.length ? `<div class="tbl"><table class="data cards"><thead><tr><th>Registration</th><th>Name</th><th>Business</th><th>District</th><th>Submitted</th><th>Status</th></tr></thead><tbody>
+      ${rows.map(r => `<tr class="click" tabindex="0" data-reg="${esc(r.id)}"><td data-l="Registration" class="nocno">${esc(r.reg_no)}<div class="small muted">${esc(REG_TYPE[r.reg_type])}</div></td>
+        <td data-l="Name">${esc(r.full_name)}<div class="small muted">${fmtCNIC(r.cnic)}</div></td><td data-l="Business">${esc(r.business_name)}</td><td data-l="District">${esc(r.district)}</td>
+        <td data-l="Submitted">${fmtDT(r.submitted_at || r.created_at)}</td><td data-l="Status">${rstamp(r.status)}</td></tr>`).join('')}</tbody></table></div>`
+      : '<div class="empty">No registrations here.</div>';
+    $$('tr[data-reg]', main).forEach(tr => { tr.onclick = () => openReg(tr.dataset.reg, load); tr.onkeydown = e => { if (e.key === 'Enter') openReg(tr.dataset.reg, load); }; });
+  };
+  $('#rq').oninput = debounce(load, 350); S.reload = load; await load();
+};
+async function openReg(id, after) {
+  modal('<div class="sheet"><div class="sheet-body"><div class="empty"><span class="spin"></span></div></div></div>');
+  let t; try { t = await rpcServer('app_get_registration', {p_id: id}); } catch (e) { modal(`<div class="sheet sm"><div class="sheet-body"><div class="note bad">${esc(e.message)}</div><button class="btn" id="cx">Close</button></div></div>`); $('#cx').onclick = closeModal; return; }
+  const canAct = t.status === 'submitted' && ['industries', 'admin'].includes(role());
+  modal(`<div class="sheet"><div class="sheet-head"><div><div class="small muted">Registration ${esc(REG_TYPE[t.reg_type])}</div><h2>${esc(t.reg_no)} - ${esc(t.full_name)}</h2></div><span class="spacer"></span>${rstamp(t.status, true)}<button class="x" id="cx">&times;</button></div>
+    <div class="sheet-body">${t.note ? `<div class="note warn"><b>Note:</b> ${esc(t.note)}</div>` : ''}${regKV(t)}<div class="subh">Documents</div>${docList(t.docs)}<div class="subh">History</div>${timelineHTML(t.history)}
+      ${canAct ? `<div class="field" style="margin-top:12px"><label class="f" for="an">Note <i>(needed to return or reject)</i></label><input type="text" id="an" maxlength="300"></div>` : ''}</div>
+    <div class="sheet-foot"><div class="row">${canAct ? '<button class="btn primary" id="rA">Approve registration</button><button class="btn" id="rR">Return for correction</button><button class="btn danger" id="rX">Reject</button>' : ''}
+      <span class="spacer"></span><button class="btn" id="rC">Close</button></div></div></div>`);
+  bindDocs($('#modal')); $('#cx').onclick = $('#rC').onclick = closeModal;
+  const act = (b, a) => b.onclick = async () => {
+    if (a !== 'approve' && val('an').length < 3) { toast('Please write the reason in the note.', 'err'); $('#an').focus(); return; }
+    const r = await busy(b, () => rpcServer('app_registration_action', {p_id: id, p_action: a, p_note: val('an') || null}));
+    if (r) { closeModal(); toast(`Registration ${a === 'approve' ? 'approved' : a === 'return' ? 'returned' : 'rejected'}.`, 'ok'); refreshCounts(); if (after) after(); }
+  };
+  if (canAct) { act($('#rA'), 'approve'); act($('#rR'), 'return'); act($('#rX'), 'reject'); }
+}
+
+V.apps = async (main, params = {}) => {
+  if (!OFF.online) throw needNet();
+  const mine = role() === 'admin' ? 'open' : STAGE_ROLE_KEY();
+  const st = params.status ?? '';
+  const tabs = [['', role() === 'admin' ? 'In process' : 'Waiting for me'], ...(role() === 'admin' ? [] : [['open', 'All in process']]), ['returned', 'Returned'], ['approved', 'NOC issued'], ['rejected', 'Rejected'], ['all', 'All']];
+  main.innerHTML = head('Online applications', role() === 'dc' ? `NOC applications for ${esc(S.me.district || 'your district')}.` : 'NOC applications made by registered traders.') + `
+    <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-s="${k}" aria-selected="${k === st}">${l}</button>`).join('')}</div>
+    <section class="card flush"><div style="padding:14px 16px 0">${searchBox('aq', params.q, 'Search application no., name, firm, vehicle or CNIC')}</div><div id="al"><div class="empty"><span class="spin"></span></div></div></section>`;
+  $$('.tabs button', main).forEach(b => b.onclick = () => go('apps', {status: b.dataset.s}));
+  const load = async () => {
+    const rows = await rpcServer('app_list_applications', {p_status: st || (role() === 'admin' ? 'open' : null), p_search: val('aq') || null});
+    if (!$('#al')) return;
+    $('#al').innerHTML = appRows(rows, true); bindApps($('#al'), id => openApp(id, load));
+  };
+  $('#aq').oninput = debounce(load, 350); S.reload = load; await load();
+};
+const STAGE_ROLE_KEY = () => QUEUE_KEY[role()];
+const STAGE_ACTIONS = {
+  pending_industries: [['forward', 'Checked - send to NADRA verification', 'primary'], ['return', 'Return to applicant', ''], ['reject', 'Reject', 'danger']],
+  pending_nadra: [['verify', 'Credentials verified - send to Deputy Commissioner', 'primary'], ['return', 'Return to applicant', ''], ['reject', 'Verification failed - reject', 'danger']],
+  pending_dc: [['recommend', 'Recommend', 'primary'], ['not_recommend', 'Do not recommend', 'danger']],
+  pending_focal: [['approve', 'Approve and issue NOC', 'brass'], ['return', 'Return to applicant', ''], ['reject', 'Reject', 'danger']]};
+async function openApp(id, after) {
+  modal('<div class="sheet"><div class="sheet-body"><div class="empty"><span class="spin"></span></div></div></div>');
+  let a; try { a = await rpcServer('app_get_application', {p_id: id}); } catch (e) { modal(`<div class="sheet sm"><div class="sheet-body"><div class="note bad">${esc(e.message)}</div><button class="btn" id="cx">Close</button></div></div>`); $('#cx').onclick = closeModal; return; }
+  const t = a.trader, stage = STAGE_ROLE[a.status], canAct = stage && (role() === 'admin' || role() === stage);
+  const acts = canAct ? STAGE_ACTIONS[a.status] : [];
+  const kv = (l, v) => `<div><dt>${l}</dt><dd>${esc(v || '—')}</dd></div>`;
+  modal(`<div class="sheet"><div class="sheet-head"><div><div class="small muted">${a.noc_type === 'import' ? 'Import' : 'Export'} NOC application - district ${esc(a.district)}</div><h2>${esc(a.app_no)}</h2></div><span class="spacer"></span>${astamp(a.status, true)}<button class="x" id="cx">&times;</button></div>
+    <div class="sheet-body">${stepsHTML(a)}
+      ${a.note && ['returned', 'rejected'].includes(a.status) ? `<div class="note warn"><b>Reason:</b> ${esc(a.note)}</div>` : ''}
+      ${a.noc ? `<div class="note good"><b>NOC ${esc(a.noc.noc_no)}</b> issued, valid until ${fmtD(a.noc.valid_until)}. <button class="btn link" id="oNoc">Open NOC</button></div>` : ''}
+      <div class="subh">Applicant</div><dl class="kv">${kv('Name', t.full_name)}${kv("Father's / husband's name", t.father_name)}${kv('CNIC', fmtCNIC(t.cnic))}
+        ${kv('CNIC expiry', fmtD(t.cnic_expiry))}${kv('Date of birth', fmtD(t.dob))}${kv('Mobile', t.mobile)}${kv('Email', t.email)}
+        ${kv('Business / firm', t.business_name)}${kv('NTN', t.ntn)}${kv('Chamber no.', t.chamber_no)}${kv('District', t.district)}${kv('Registration', `${t.reg_no} (${REG_STATUS[t.status]})`)}</dl>
+      <div class="subh">Applicant's registration documents</div>${docList(t.docs)}
+      ${appKV(a)}<div class="subh">Application documents</div>${docList(a.docs)}
+      <div class="subh">History</div>${timelineHTML(a.history)}
+      ${acts.length ? `<div class="field" style="margin-top:12px"><label class="f" for="an">Note / remarks <i>(needed to return, reject or not recommend)</i></label><input type="text" id="an" maxlength="300"></div>` : ''}</div>
+    <div class="sheet-foot"><div class="row">${acts.map(([k, l, c]) => `<button class="btn ${c}" data-act="${k}">${esc(l)}</button>`).join('')}<span class="spacer"></span><button class="btn" id="aC">Close</button></div></div></div>`);
+  bindDocs($('#modal')); $('#cx').onclick = $('#aC').onclick = closeModal;
+  if ($('#oNoc')) $('#oNoc').onclick = () => openNoc(a.noc.id);
+  $$('[data-act]').forEach(b => b.onclick = async () => {
+    const k = b.dataset.act;
+    if (['return', 'reject', 'not_recommend'].includes(k) && val('an').length < 3) { toast('Please write the reason in the note.', 'err'); $('#an').focus(); return; }
+    if (k === 'approve' && !confirm(`Approve ${a.app_no} and issue the NOC?`)) return;
+    const r = await busy(b, () => rpcServer('app_application_action', {p_id: id, p_action: k, p_note: val('an') || null}));
+    if (!r) return;
+    toast(k === 'approve' ? `NOC ${r.noc ? r.noc.noc_no : ''} issued.` : `${a.app_no}: ${APP_STATUS[r.status]}.`, 'ok');
+    refreshCounts(); if (after) after();
+    if (k === 'approve' && r.noc) { openNoc(r.noc.id); } else closeModal();
+  });
 }
 
 /* =====================================================================
@@ -5244,7 +5883,7 @@ V.password = async (main, params = {}) => {
       S.me = {...S.me, must_change_password: false}; await kvSet('me:' + S.me.id, S.me);
       await rememberLogin(S.me.username, p, S.me);
       toast('Password changed. Use the new password from now on, on every computer.', 'ok'); $('#pf').reset();
-      if (forced) go('home');
+      if (forced) go(homeView());
     } finally { b.disabled = false; b.textContent = 'Change password'; }
   };
 };
