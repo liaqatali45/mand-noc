@@ -1,4 +1,4 @@
-/* Mand NOC - service worker
+/* E-NOC Balochistan - service worker
    - Makes the software installable and lets it open without internet.
    - The app page (index.html) is fetched fresh first, so every upload of a new
      index.html reaches all computers. If the internet is down or very slow
@@ -7,7 +7,7 @@
      are inside index.html).
    - Database requests (Supabase) are never cached here; offline data is kept
      by the app itself. */
-const VERSION = 'mand-noc-v3';
+const VERSION = 'mand-noc-v10';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './icons/favicon-32.png', './icons/apple-touch-icon.png'];
 // Libraries are now built into index.html, nothing extra to download.
